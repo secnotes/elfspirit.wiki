@@ -41,7 +41,7 @@ $ elfspirit delsec -n .eh_frame_hdr hello
 
 ### 场景 4 - 静态注入
 
-这种场景就是我们在看雪论坛上所说的，可以静态注入一些字段，使其加载恶意 so，同样的，LIEF 可能有类似功能，不过跟我们所使用的方法并不一致。
+这种场景就是我们在看雪论坛上所说的，可以静态注入一些字段，使其加载恶意 so。
 
 ```shell
 $ ./elfspirit injectso -n .eh_frame -f libdemo_x32.so -c offset.json -v 2.31 ./testcase/hello_x86
