@@ -54,7 +54,7 @@ $ ./elfspirit injectso -n .eh_frame -f libdemo_x32.so -c offset.json -v 2.31 ./t
  [+] create ./testcase/hello_x86_new
 ```
 
-### 场景 5 - 修改
+### 场景 5 - 提取二进制并打印
 
 你可以使用 dd 命令实现二进制文件的截取，但也可以使用 `elfspirit` 直接提取某个特定的节，或者是按照偏移地址和大小的方式提取。与 `dd` 不同的是，我们还可以直接打印 C 字符串，方便提取 shellcode。
 
