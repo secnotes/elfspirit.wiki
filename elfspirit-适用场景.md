@@ -54,6 +54,24 @@ $ ./elfspirit injectso -n .eh_frame -f libdemo_x32.so -c offset.json -v 2.31 ./t
  [+] create ./testcase/hello_x86_new
 ```
 
+### 场景 5 - 修改
+
+你可以使用 dd 命令实现二进制文件的截取，但也可以使用 `elfspirit` 直接提取某个特定的节，或者是按照偏移地址和大小的方式提取。与 `dd` 不同的是，我们还可以直接打印 C 字符串，方便提取 shellcode。
+
+直接提取节
+```shell
+tom@virtualmachine1:~/Tools$ elfspirit extract -n .text test
+\xf3\x0f\x1e\xfa\x31\xed\x49\x89\xd1\x5e\x48\x89...
+write to /tmp/elfspirt_out.bin
+```
+
+按照偏移提取
+```shell
+tom@virtualmachine1:~/Tools$ elfspirit extract -o 0x3000 -z 0x10 test
+\xf3\x0f\x1e\xfa\x31\xed\x49\x89\xd1\x5e\x48\x89...
+write to /tmp/elfspirt_out.bin
+```
+
 ### 场景 6 - 修改节信息
 
 你可以使用 010 这样强大的二进制编辑器实现 ELF 文件修改，但也可以使用 `elfspirit` 轻松编辑节信息，目前只提供了节的权限位修改，（默认也会修改对应的段的权限位），但是预留了很多接口，如果有需要，未来可以实现任意字节的修改。
