@@ -54,6 +54,15 @@ $ ./elfspirit injectso -n .eh_frame -f libdemo_x32.so -c offset.json -v 2.31 ./t
  [+] create ./testcase/hello_x86_new
 ```
 
+### 场景 6 - 修改节信息
+
+你可以使用 010 这样强大的二进制编辑器实现 ELF 文件修改，但也可以使用 `elfspirit` 轻松编辑节信息，目前只提供了节的权限位修改，（默认也会修改对应的段的权限位），但是预留了很多接口，如果有需要，未来可以实现任意字节的修改。
+
+```shell
+# 将目标二进制的 `.data` 节赋予可执行权限
+elfspirit mod_sec_flags -n .data -m 7 ./testcase/hello_x86
+```
+
 
 
 
