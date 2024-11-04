@@ -81,6 +81,10 @@ write to /tmp/elfspirt_out.bin
 elfspirit mod_sec_flags -n .data -m 7 ./testcase/hello_x86
 ```
 
+### 场景 7 - 自由的修改ELF任意字节
+
+就像主页描述的那样。
+
 
 
 
