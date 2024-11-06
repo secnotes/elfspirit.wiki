@@ -1,12 +1,41 @@
 # 大体结构
 
-ELF(xecutable Linkable Format) 是Linux规定的可执行文件格式，分为程序头、段、节等若干部分，如下所示。关于每个部分的结构定义，可以在内核头文件 [elf.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/elf.h) 中找到。
+ELF（xecutable Linkable Format） 是Linux规定的可执行文件格式，分为程序头、段、节等若干部分，如下所示。关于每个部分的结构定义，可以在内核头文件 [elf.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/elf.h) 中找到。
 
 <img src="https://github.com/user-attachments/assets/066eaca4-6bba-4f04-a48a-e467d1d02ba4" width="400" />
 
-> An ELF file has two views: the program header shows the segments used at run time, whereas the section header lists the set of sections. ELF文件有两个视图：程序头显示运行时使用的段，而节头列出节。
+> An ELF file has two views: the program header shows the segments used at run time, whereas the section header lists the set of sections. ELF文件有两个视图：程序头显示运行时使用的段，而节头列出节。请注意，中文所说的段，实际上应该翻译为节（Section），真正的段（Segment）是由若干个节组成。如下所示，Program Header Table就是我们所说的段表，Section 就是我们所说的节表。
 
-请注意，中文所说的段，实际上应该翻译为节（Section），真正的段（Segment）是由若干个节组成。如下所示，Program Header Table就是我们所说的段表，Section就是我们所说的节表。
+操作系统加载器（Loader）先解析 ELF 头，根据头找到相应的段/节表信息，进而定位到 ELF 相应位置解析。知名 ELF 解析工具 `readelf` 也使用了相同的原理，就像剥洋葱一样，层层递进。我们可以使用 readelf 或者 elfspirit 解析 ELF 头信息。
+
+```shell
+tom@virtualmachine1:~/Tools$ elfspirit parse -H myelf 
+ [+] ELF64 Header
+     0 ~ 15bit ----------------------------------------------
+     Magic:  7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+            ELF E  L  F  |  |  |  |  |
+                  32/64bit  |  |  |  |
+            little/big endian  |  |  |
+                         os type  |  |
+                        ABI version  |
+            byte index of padding bytes
+     16 ~ 63bit ---------------------------------------------
+     [ 0] e_type:                     0x3 (A shared object)
+     [ 1] e_machine:                 0x3e (Intel 80386)
+     [ 2] e_version:                  0x1 (Current version)
+     [ 3] e_entry:                 0x1060 (Entry point address)
+     [ 4] e_phoff:                   0x40 (Start of program headers)
+     [ 5] e_shoff:                 0x3698 (Start of section headers)
+     [ 6] e_flags:                  (nil)
+     [ 7] e_ehsize:                  0x40 (Size of this header)
+     [ 8] e_phentsize:               0x38 (Size of program headers)
+     [ 9] e_phnum:                    0xd (Number of program headers)
+     [10] e_shentsize:               0x40 (Size of section headers)
+     [11] e_shnum:                   0x1f (Number of section headers)
+     [12] e_shstrndx:                0x1e (Section header string table index)
+```
+
+找到头之后，也就找到了段和节的入口
 
 ```shell
 elfspirit parse -P myelf
