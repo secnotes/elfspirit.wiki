@@ -1,138 +1,84 @@
-## 简介
-`elfspirit` 是一个针对 Linux 二进制提供多种修复功能的工具，既可以像 `readelf` 那样对 ELF 文件进行静态分析，也可以实现 `LIEF` 的部分功能，如果你想更加深层次的理解 ELF，`elfspirit` 提供的功能有限，推荐 [LIEF](https://github.com/lief-project/LIEF)。一个工具最重要的是提供差异化能力，`elfspirit` 也不例外，也会有一些特色，适用场景如下
+此案例使用感染`.plt.got`的方式实现函数劫持，与之前讨论的情况不同，我们的目标是实现hook，即将一个可执行程序引用的外部函数，替换为自己的函数。
+这里需要考虑两点：
+- 编写与位置无关、无需依赖libc的函数
+- 在不反编译的情况下，直接替换需要hook的函数
 
-## 适用场景
+工具的`hook`模块允许我们通过感染`.plt.got`节，实现函数`hook`。案例参考了LIEF提供的例子，用我们自己的方法实现`hook`
+```c
+// flag{YoU_goT_the_FlaG1216}
+char password[] = "\x66\x6c\x61\x67\x7b\x59\x6f\x55\x5f\x67\x6f\x54\x5f\x74\x68\x65\x5f\x46\x6c\x61\x47\x31\x32\x31\x36\x7d";
 
-### 场景 1 - 裸机程序添加 ELF 头
+int check(char* input) {
+  for (int i = 0; i < sizeof(password) - 1; ++i) {
+    password[i] ^= 0x0;
+  }
+  return memcmp(password, input, sizeof(password) - 1);
+}
 
-在很多 IoT 设备上，固件并不是原始格式的ELF，删去了头部和调试信息；也有一部分固件就是单纯的裸机程序，二进制可以直接运行在嵌入式设备上。这两种场景下，使用IDA是没有办法直接反汇编的。`elfspirit` 提供了 API。
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        printf("Usage: %s <password>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
 
-在已知加载地址和架构的前提下，为原始固件添加一定的头部信息。
+    if (strlen(argv[1]) == (sizeof(password) - 1) && check(argv[1]) == 0) {
+        printf("You got it !!\n");
+        return EXIT_SUCCESS;
+    }
 
-```shell
-$ elfspirit addelfinfo -a arm -m 32 -e little -b 0x18308000 ~/Documents/app.bin
+    printf("Wrong\n");
+    return EXIT_FAILURE;
+}
 ```
 
-这时，可以使用IDA直接进行反编译。
+当我们输入正确密码，程序才能打印Flag。
 
-![1](https://user-images.githubusercontent.com/25031216/208839471-0a91e07e-c05c-42ee-90a1-d5f9e1c56260.png)
+## 编写独立函数
 
-当然也可以连接固件琐碎的各个段，将其合入为一个ELF文件。
+我们需要自己实现一个`my_memcmp`，替换`my_memcmp`。类似于写shellocde，可以手写汇编，也可以通过内联汇编实现，例如
+```c
+#include "arch/x86_64/syscall.c"
+#define stdout 1
 
-```shell
-$ elfspirit joinelf -a arm -m 32 -e big -c ./configure/bininfo.json ~/Documents/app.bin
+int my_memcmp(const void* lhs, const void* rhs, int n) {
+    const char msg[] = "Hook add\n";
+    _write(stdout, msg, sizeof(msg));
+    _write(stdout, (const char*)lhs, n);
+    _write(stdout, "\n", 2);
+    _write(stdout, (const char*)rhs, n);
+    _write(stdout, "\n", 2);
+    return 0;
+}
 ```
 
-### 场景 2 - ELF 静态分析
-
-`elfspirit`  当然也有类似于 `readelf` 的功能，可以解析 ELF 文件各个字段。
-
+这里需要考虑将代码编译为与地址无关、并且不使用`libc`，因此需要自己实现一些库函数。编译参数如下
 ```shell
-$ elfspirit parse -A hello_x86
+gcc -nostdlib -nodefaultlibs -fPIC -Wl,-shared myfunc.c -o myfunc.bin
 ```
 
-### 场景 3 - 修改 ELF
-
-`elfspirit` 允许为 ELF 添加或者删除节、段，当我写好一些基本功能时，我发现已有开源项目可以更好的做到这一点，即 [LIEF](https://github.com/lief-project/LIEF)，不过没关系，我们仍然可以使用 `elfspirit`，因为其体积小，用法如下，例如删除一个节。
-
-```shell
-$ elfspirit delsec -n .eh_frame_hdr hello
-```
-
-### 场景 4 - 静态注入
-
-这种场景就是我们在看雪论坛上所说的，可以静态注入一些字段，使其加载恶意 so。
+## 替换符号地址
+`elfspirit`提供了直接hook的接口
+- `-s`：需要替换的函数
+- `-f`：自己实现的函数二进制
+- `-o`：自己实现的函数在二进制中的偏移，即要跳转的地址，在`myfunc.bin`中的偏移
 
 ```shell
-$ ./elfspirit injectso -n .eh_frame -f libdemo_x32.so -c offset.json -v 2.31 ./testcase/hello_x86
- [+] architecture: x86
- [+] .eh_frame  offset: 0x2060  viraddr: 0x2060
- [+] .eh_frame: U����(�E�libd�E�emo_�E�x32.�E�so
- [+] entry point address: 0x1090 -> 0x2060
- [+] LOAD offset: 0x2000        vaddr: 0x2000
- [+] LOAD flag: 0x4 -> 0x5
- [+] create ./testcase/hello_x86_new
+jerry@jerry-virtual-machine:~/elfspirit/examples/02_hook_got_plt$ elfspirit hook -s memcmp -f myfunc.bin -o 0x1040 crackme.bin
+[*] program header table is not at the end of the file
+[*] move program header table
+[*] move the phdr: 6280
+[*] get the phdr load index: 13
+[*] add a phdr
+[*] add segment successfully: [14]
+4->7
+[*] memcmp offset: 0x3030, new value: 0x9ff8
 ```
 
-### 场景 5 - 提取二进制并打印
-
-你可以使用 dd 命令实现二进制文件的截取，但也可以使用 `elfspirit` 直接提取某个特定的节，或者是按照偏移地址和大小的方式提取。与 `dd` 不同的是，我们还可以直接打印 C 字符串，方便提取 shellcode。
-
-直接提取节
-```shell
-tom@virtualmachine1:~/Tools$ elfspirit extract -n .text test
-\xf3\x0f\x1e\xfa\x31\xed\x49\x89\xd1\x5e\x48\x89...
-write to /tmp/elfspirt_out.bin
+替换后的效果如下
 ```
-
-按照偏移提取
-```shell
-tom@virtualmachine1:~/Tools$ elfspirit extract -o 0x3000 -z 0x10 test
-\xf3\x0f\x1e\xfa\x31\xed\x49\x89\xd1\x5e\x48\x89...
-write to /tmp/elfspirt_out.bin
+jerry@jerry-virtual-machine:~/elfspirit/examples/02_hook_got_plt$ ./crackme.bin aaaaaaaaaaaaaaaaaaaaaaaaaa
+Hook add
+flag{YoU_goT_the_FlaG1216}
+aaaaaaaaaaaaaaaaaaaaaaaaaa
+You got it !!
 ```
-
-### 场景 6 - 修改节信息
-
-你可以使用 010 这样强大的二进制编辑器实现 ELF 文件修改，但也可以使用 `elfspirit` 轻松编辑节信息，目前只提供了节的权限位修改，（默认也会修改对应的段的权限位），但是预留了很多接口，如果有需要，未来可以实现任意字节的修改。
-
-```shell
-# 将目标二进制的 `.data` 节赋予可执行权限
-elfspirit mod_sec_flags -n .data -m 7 ./testcase/hello_x86
-```
-
-### 场景 7 - 自由的修改ELF任意字节
-
-就像主页描述的那样。
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
