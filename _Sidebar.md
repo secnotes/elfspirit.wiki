@@ -15,3 +15,4 @@
 - [0x03. ELF病毒技术：ELF感染](https://github.com/liyansong2018/elfspirit/wiki/0x03.-ELF%E7%97%85%E6%AF%92%E6%8A%80%E6%9C%AF%EF%BC%9AELF%E6%84%9F%E6%9F%93)
 - [0x04. 可执行程序转化为共享库](https://github.com/liyansong2018/elfspirit/wiki/0x04.-%E5%8F%AF%E6%89%A7%E8%A1%8C%E7%A8%8B%E5%BA%8F%E8%BD%AC%E5%8C%96%E4%B8%BA%E5%85%B1%E4%BA%AB%E5%BA%93)
 - [0x05. 二进制保护标志](https://github.com/liyansong2018/elfspirit/wiki/0x05.-%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BF%9D%E6%8A%A4%E6%A0%87%E5%BF%97)
+- [0x06.-ELF混淆](https://github.com/liyansong2018/elfspirit/wiki/0x06.-ELF%E6%B7%B7%E6%B7%86)
