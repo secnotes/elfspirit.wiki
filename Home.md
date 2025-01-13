@@ -1,23 +1,27 @@
 Welcome to the elfspirit wiki!
 
-ELF static analysis and injection framework that parse, manipulate, patch and camouflage ELF files. You can use **elfspirit** to delve deeper into the ELF format, or freely manipulate every byte of the ELF file. From virtual CTF to actual virus research, from user mode programs to rootkits, there is a foothold for elfspirit.
+ELFSPIRIT is a comprehensive static analysis and injection framework designed to parse, manipulate, patch, and camouflage ELF files. With elfspirit, you can explore the intricacies of the ELF format and have the freedom to finely manipulate every byte within the ELF file. Whether you are engaging in virtual Capture The Flag challenges or conducting research on real-world viruses, elfspirit provides a versatile platform. Its applications span from user mode programs to rootkits, offering a solid foundation for a wide range of endeavors.
 
 ```shell                                                                          
-┌──(kali㉿kali)-[~/Tools/elfspirit]
-└─$ elfspirit                                 
-Current version: 1.8.2
+┌──(kali㉿kali)-[~/Tools]
+└─$ elfspirit                  
+Current version: 1.9.1
 Usage: elfspirit [function] [option]<argument>... ELF
 Currently defined functions:
-  parse            Parse ELF file statically like readelf
-  addelfinfo       Add ELF info to firmware for IDA
-  joinelf          Connect bin in firmware for IDA
-  extract          Extract binary fragments from the target file, like `dd` command
-  edit             Modify section information
-  infect           infect ELF
-  delshtab         Delete section header table
-  addsec           Add a section in a ELF file
-  delsec           Delete a section of ELF file
-  injectso         Inject dynamic link library statically 
+  [parse]        Parse ELF file statically like readelf
+  [edit]         Modify ELF file information freely
+  [extract]      Extract binary fragments from the target file, like `dd` command
+  [firmware]     Add ELF info to firmware or join mutli bin file
+                   [addelfinfo, joinelf]
+  [patch]        Patch ELF
+                   [--set-interpreter, --set-rpath, --set-runpath]
+  [remvoe]       Delete a section, section header or symtable of ELF file
+                   [--rm-section, --rm-shdr, --rm-strip]
+  [confuse]      Obfuscate ELF symbols
+  [infect]       Infect ELF like virus
+                   [--infect-silvio, --infect-skeksi, --infect-data]
+  [other]        Deprecated cmd
+                   [addsec, injectso(deprecate)]
 Currently defined options:
   -n, --section-name=<section name>         Set section name
   -z, --section-size=<section size>         Set section size
@@ -48,20 +52,17 @@ Currently defined options:
 Detailed Usage: 
   elfspirit parse    [-A|H|S|P|B|D|R|I|G] ELF
   elfspirit edit     [-H|S|P|B|D|R|I] [-i]<row> [-j]<column> [-m|-s]<int|string value> ELF
-  elfspirit addsec   [-n]<section name> [-z]<section size> [-o]<offset(optional)> ELF
-  elfspirit delsec   [-n]<section name> ELF
-                     [-c]<multi section name> ELF
-  elfspirit delshtab ELF
-  elfspirit injectso [-n]<section name> [-f]<so name> [-c]<configure file>
-                     [-v]<libc version> ELF
   elfspirit addelfinfo [-a]<arm|x86> [-m]<32|64> [-e]<little|big> [-b]<base address>
                      ELF
   elfspirit joinelf  [-a]<arm|x86> [-m]<32|64> [-e]<little|big> [-c]<configuration file>
                      OUT_ELF
   elfspirit extract  [-n]<section name> ELF
-  elfspirit extract  [-o]<file offset> [-z]<size> ELF
+  elfspirit          [-o]<file offset> [-z]<size> ELF
   elfspirit hook [-s]<hook symbol> [-f]<new function bin> [-o]<new function start offset> ELF
-  elfspirit exe2so [-s]<symbol> [-m]<function offset> [-z]<function size> ELF
+  elfspirit exe2so   [-s]<symbol> [-m]<function offset> [-z]<function size> ELF
+  elfspirit addsec   [-n]<section name> [-z]<section size> [-o]<offset(optional)> ELF
+  elfspirit injectso [-n]<section name> [-f]<so name> [-c]<configure file>
+                     [-v]<libc version> ELF
   elfspirit --edit-section-flags [-i]<row of section> [-m]<permission> ELF
   elfspirit --edit-segment-flags [-i]<row of segment> [-m]<permission> ELF
   elfspirit --edit-pointer [-n]<section name> [-i]<index of item> [-m]<pointer value> ELF
@@ -70,8 +71,14 @@ Detailed Usage:
   elfspirit --set-runpath [-s]<runpath> ELF
   elfspirit --add-section [-z]<size> ELF
   elfspirit --add-segment [-z]<size> ELF
+  elfspirit --rm-section  [-n]<section name> ELF
+                          [-c]<multi section name> ELF
+  elfspirit --rm-shdr ELF
+  elfspirit --rm-strip ELF
+  elfspirit --confuse-symbol [-n]<.strtab|.shstrtab|.dynstr> ELF
+  elfspirit --refresh-hash ELF
   elfspirit --infect-silvio [-s]<shellcode> [-z]<size> ELF
   elfspirit --infect-skeksi [-s]<shellcode> [-z]<size> ELF
-  elfspirit --infect-data [-s]<shellcode> [-z]<size> ELF
+  elfspirit --infect-data [-s]<shellcode> [-z]<size> EL
 
 ```
