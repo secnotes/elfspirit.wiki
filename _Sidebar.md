@@ -8,6 +8,7 @@
 - [0x04. Transform EXE into LIB](https://github.com/liyansong2018/elfspirit/wiki/0x04.-Transform-exe-into-lib)
 - [0x05. Analyze Binary Protection Flags](https://github.com/liyansong2018/elfspirit/wiki/0x05.-Analyze-binary-protection-flags)
 - [0x06. Obfuscate ELF](https://github.com/liyansong2018/elfspirit/wiki/0x06.-Obfuscate-ELF)
+- [0x07. Inject Shared Libraries into Executables](https://github.com/liyansong2018/elfspirit/wiki/0x07.-Inject-Shared-Libraries-into-Executables)
 
 # 🏳️‍🌈 中文
 - [0x00. ELF格式概述](https://github.com/liyansong2018/elfspirit/wiki/0x00.-ELF%E6%A0%BC%E5%BC%8F%E6%A6%82%E8%BF%B0)
