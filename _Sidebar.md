@@ -10,6 +10,7 @@
 - [0x06. Obfuscate ELF](https://github.com/liyansong2018/elfspirit/wiki/0x06.-Obfuscate-ELF)
 - [0x07. Inject Shared Libraries into Executables](https://github.com/liyansong2018/elfspirit/wiki/0x07.-Inject-Shared-Libraries-into-Executables)
 - [0x08. Infect ELF Interpreter](https://github.com/liyansong2018/elfspirit/wiki/0x08.-Infect-ELF-interpreter)
+- [0x09. Forensics](https://github.com/liyansong2018/elfspirit/wiki/0x09.-Forensics)
 
 # 🏳️‍🌈 中文
 - [0x00. ELF格式概述](https://github.com/liyansong2018/elfspirit/wiki/0x00.-ELF%E6%A0%BC%E5%BC%8F%E6%A6%82%E8%BF%B0)
@@ -21,3 +22,4 @@
 - [0x06. ELF混淆](https://github.com/liyansong2018/elfspirit/wiki/0x06.-ELF%E6%B7%B7%E6%B7%86)
 - [0x07. 共享库静态注入](https://github.com/liyansong2018/elfspirit/wiki/0x07.-%E5%85%B1%E4%BA%AB%E5%BA%93%E9%9D%99%E6%80%81%E6%B3%A8%E5%85%A5)
 - [0x08. ELF解释器注入](https://github.com/liyansong2018/elfspirit/wiki/0x08.-ELF%E8%A7%A3%E9%87%8A%E5%99%A8%E6%B3%A8%E5%85%A5)
+- [0x09. 取证分析](https://github.com/liyansong2018/elfspirit/wiki/0x09.-%E5%8F%96%E8%AF%81%E5%88%86%E6%9E%90)
