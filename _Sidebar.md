@@ -11,6 +11,7 @@
 - [0x07. Inject Shared Libraries into Executables](https://github.com/liyansong2018/elfspirit/wiki/0x07.-Inject-Shared-Libraries-into-Executables)
 - [0x08. Infect ELF Interpreter](https://github.com/liyansong2018/elfspirit/wiki/0x08.-Infect-ELF-interpreter)
 - [0x09. Forensics](https://github.com/liyansong2018/elfspirit/wiki/0x09.-Forensics)
+- [0x10. Other Topics](https://github.com/liyansong2018/elfspirit/wiki/0x10.-Other-Topics)
 
 # 🏳️‍🌈 中文
 - [0x00. ELF格式概述](https://github.com/liyansong2018/elfspirit/wiki/0x00.-ELF%E6%A0%BC%E5%BC%8F%E6%A6%82%E8%BF%B0)
