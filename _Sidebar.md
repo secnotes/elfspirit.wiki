@@ -24,4 +24,4 @@
 - [0x07. 共享库静态注入](https://github.com/liyansong2018/elfspirit/wiki/0x07.-%E5%85%B1%E4%BA%AB%E5%BA%93%E9%9D%99%E6%80%81%E6%B3%A8%E5%85%A5)
 - [0x08. ELF解释器注入](https://github.com/liyansong2018/elfspirit/wiki/0x08.-ELF%E8%A7%A3%E9%87%8A%E5%99%A8%E6%B3%A8%E5%85%A5)
 - [0x09. 取证分析](https://github.com/liyansong2018/elfspirit/wiki/0x09.-%E5%8F%96%E8%AF%81%E5%88%86%E6%9E%90)
-- [0x10. 其他](https://github.com/liyansong2018/elfspirit/wiki/0x10.-%E5%85%B6%E4%BB%96)
+- [0x10. 其他用法](https://github.com/liyansong2018/elfspirit/wiki/0x10.-%E5%85%B6%E4%BB%96%E7%94%A8%E6%B3%95)
