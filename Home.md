@@ -4,8 +4,7 @@ ELFSPIRIT is a comprehensive static analysis and injection framework designed to
 
 ```shell                                                                          
 ┌──(kali㉿kali)-[~/Tools]
-└─$ elfspirit                  
-m@virtualmachine1:~/elfspirit/src$ ./elfspirit 
+└─$ elfspirit 
 Current version: 1.10.0
 Usage: elfspirit [function] [option]<argument>... ELF
 Currently defined functions:
